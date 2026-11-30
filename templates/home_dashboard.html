@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            width: 900px;
+            border-radius: 16px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .left-section {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .right-section {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .balance {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .transactions {
+            max-height: 200px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 10px;
+        }
+
+        .transaction {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .transaction.income {
+            border-left: 4px solid #4caf50;
+        }
+
+        .transaction.expense {
+            border-left: 4px solid #f44336;
+        }
+
+        .add-transaction {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+
+        .profile-section {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .profile-section a {
+            text-decoration: none;
+            color: #4caf50;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .profile-section a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="header">
+                <span class="balance" id="balance">Balance: ₹{{ balance }}</span>
+            </div>
+
+            <div class="transactions" id="transactions">
+                {% for txn in transactions %}
+                <div class="transaction {{ txn.type }}">
+                    <span>{{ txn.category }}</span>
+                    <span>{% if txn.type == 'income' %}+{% else %}-{% endif %}₹{{ txn.amount }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <form method="POST" class="add-transaction">
+                <input type="text" name="amount" placeholder="Enter amount" required />
+                <input type="text" name="category" placeholder="Enter category" required />
+                <select name="type" required>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+                <button type="submit">Add Transaction</button>
+            </form>
+        </div>
+
+        <div class="right-section">
+            <div class="chart-container">
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+            <div class="profile-section">
+                <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const income = parseFloat("{{ income or 0 }}");
+        const expense = parseFloat("{{ expense or 0 }}");
+    
+        const ctx = document.getElementById('expenseChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Income', 'Expense'],
+                datasets: [{
+                    data: [income, expense],
+                    backgroundColor: ['#4caf50', '#f44336'],
+                }],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+            }
+        });
+    </script>
+    
+</body>
+</html>

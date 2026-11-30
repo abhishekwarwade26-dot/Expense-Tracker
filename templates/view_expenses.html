@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Expenses</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 1200px;
+            overflow-x: auto;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #4caf50;
+            margin-bottom: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4caf50;
+            color: white;
+            font-size: 16px;
+            text-transform: uppercase;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        tr {
+            background-color: #fafafa;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        tr:hover {
+            transform: translateY(-2px);
+        }
+
+        td:first-child {
+            border-bottom-left-radius: 12px;
+            border-top-left-radius: 12px;
+        }
+
+        td:last-child {
+            border-bottom-right-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        td button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            margin-right: 5px;
+        }
+
+        .edit-btn {
+            background-color: #ffc107;
+        }
+
+        .edit-btn:hover {
+            background-color: #e0a800;
+        }
+
+        .delete-btn {
+            background-color: #f44336;
+        }
+
+        .delete-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: #4caf50;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .back-link:hover {
+            background-color: #45a049;
+        }
+
+        @media (max-width: 768px) {
+            th, td {
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .back-link {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<body>
+    <div class="container">
+        <h2>View Expenses</h2>
+        <table>
+            <tr>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+
+            {% for expense in expenses %}
+            <tr>
+                <td>₹{{ expense.amount }}</td>
+                <td>{{ expense.category }}</td>
+                <td>{{ expense.date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ expense.description }}</td>
+                <td>
+                    
+                    <a href="{{ url_for('edit_expense', expense_id=expense.id) }}">
+                        <button class="edit-btn">Edit</button>
+                    </a>
+                    <form method="POST" action="{{ url_for('delete_expense', expense_id=expense.id) }}" style="display:inline;">
+                        <button type="submit" class="delete-btn" onclick="return confirm('Are you sure?');">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+        <a href="{{ url_for('dashboard') }}" class="back-link">Back to Dashboard</a>
+    </div>
+</body>
+</html>

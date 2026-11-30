@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: transparent;
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            margin-top: 50px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-top: 10px;
+            text-align: left;
+            color: #000000;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Expense</h2>
+        <form method="POST" action="{{ url_for('edit_expense', expense_id=expense.id) }}">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount" value="{{ expense.amount }}" required>
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="Food" {% if expense.category == 'Food' %}selected{% endif %}>Food</option>
+                <option value="Transport" {% if expense.category == 'Transport' %}selected{% endif %}>Transport</option>
+                <option value="Entertainment" {% if expense.category == 'Entertainment' %}selected{% endif %}>Entertainment</option>
+                <option value="Others" {% if expense.category not in ['Food', 'Transport', 'Entertainment'] %}selected{% endif %}>Others</option>
+            </select>
+
+            <label for="others">If Others</label>
+            <input type="text" id="others" name="others" value="{% if expense.category not in ['Food', 'Transport', 'Entertainment'] %}{{ expense.category }}{% endif %}">
+
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" value="{{ expense.date.strftime('%Y-%m-%d') }}" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description">{{ expense.description }}</textarea>
+
+            <button type="submit">Update Expense</button>
+        </form>
+    </div>
+</body>
+</html>

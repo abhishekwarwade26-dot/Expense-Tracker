@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <script src="script.js"></script>    
+        
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #4caf50;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4caf50;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        a {
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #388e3c;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<body>
+    <div class="container">
+        <h2>create your account</h2>
+        <form method="POST" action="{{ url_for('register') }}">
+            <label for="new-name">Name</label>
+            <input type="text" id="new-name" name="new-name" placeholder="Enter your name" required>
+        
+            <label for="new-contact">Contact Number</label>
+            <input type="tel" id="new-contact" name="new-contact" placeholder="Enter your contact number" required>
+        
+            <label for="new-mail">Email</label>
+            <input type="email" id="new-mail" name="new-mail" placeholder="Enter your email" required>
+        
+            <label for="new-username">Username</label>
+            <input type="text" id="new-username" name="new-username" placeholder="Choose a username" required>
+        
+            <label for="new-password">Password</label>
+            <input type="password" id="new-password" name="new-password" placeholder="Create a password" required>
+        
+            <button type="submit">Register</button>
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+        </form>        
+    </div>
+</body>
+</html>
