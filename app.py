@@ -11,7 +11,7 @@ app.secret_key = 'your_secret_key'
 db = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="Abhishek@123",
+    password="your-password",
     database="expense_tracker"
 )
 cursor = db.cursor(dictionary=True)
